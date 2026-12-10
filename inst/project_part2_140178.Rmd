@@ -1,0 +1,17 @@
+---
+title: "project_part2_140178"
+author: "Abrar Al Shuaili"
+date: "2025-12-05"
+output: html_document
+---
+
+```{r part2}
+#install.packages("usethis")
+library(usethis)
+usethis::use_r("CorrelationAnalysis")
+usethis::use_r("MultiCollinearity")
+usethis::use_r("Normalityassesment")
+usethis::use_r("ResidualDiagnostics")
+usethis::use_r("InfluenceDetection")
+```
+

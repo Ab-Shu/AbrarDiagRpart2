@@ -1,0 +1,101 @@
+---
+title: "AbrarDiagRpart2_demo"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{AbrarDiagRpart2_demo}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(AbrarDiagRpart2)
+```
+Introduction
+
+This vignette provides a brief demonstration of the AbrarDiagRpart2 package.
+The package is designed to support regression diagnostics by combining
+statistical checks with diagnostic visualizations.
+All examples in this vignette use the crop dataset, as required for the
+STAT4443 project.
+Fitting a Linear Model
+```{r fit_model}
+fit <- lm(rainfall ~ temperature + humidity + ph, data = crop_data)
+
+
+```
+
+Correlation Diagnostics
+
+The function adr_corplot() computes a correlation matrix for numeric variables
+and visualizes it using a heatmap.
+
+```{r correlation_diagnostics}
+adr_corplot(crop_data[, c("temperature", "humidity", "ph", "rainfall")])
+
+
+
+```
+
+Multicollinearity Diagnostics
+
+The function adr_vif() is used to assess multicollinearity among the predictor
+variables using Variance Inflation Factors (VIF) and Condition Indices.
+
+```{r multi_diag}
+adr_vif(crop_data[, c("temperature", "humidity", "ph")])
+
+
+```
+
+Normality Assessment
+
+The function adr_normality() checks whether the residuals from the fitted
+linear model are approximately normally distributed using both graphical and
+statistical methods.
+
+```{r normality}
+
+adr_normality(fit)
+```
+
+
+Residual Diagnostics
+
+The function adr_residuals() produces standard diagnostic plots to assess
+linearity, constant variance, and overall residual behavior.
+
+
+
+```{r res_diag, fig.width=8, fig.height=6}
+par(mar = c(4, 4, 2, 1))
+adr_residuals(fit)
+
+```
+
+
+Influence and Outlier Detection
+
+The function adr_influence() identifies observations that may be influential
+or unusual based on standardized residuals, leverage, and Cook’s distance.
+
+
+```{r influence_detection}
+
+adr_influence(fit)
+```
+
+
+Summary
+
+This vignette demonstrated the main diagnostic tools provided by the
+AbrarDiagRpart2 package using a fitted linear regression model on the crop
+dataset. The functions allow users to evaluate correlation, multicollinearity,
+normality, residual structure, and influence in a clear and reproducible way,
+following the diagnostic workflow emphasized in STAT4443.
